@@ -1,0 +1,44 @@
+body { font-family: sans-serif; background: #f0f2f5; margin: 0; padding-bottom: 50px; }
+.navbar { display: flex; overflow-x: auto; background: #333; padding: 10px; }
+.navbar button { flex: 1; padding: 15px; border: none; background: #444; color: white; cursor: pointer; white-space: nowrap; }
+.navbar button.active { background: #007bff; font-weight: bold; }
+
+.container { padding: 20px; max-width: 800px; margin: auto; }
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.3s; }
+
+/* Form Styles */
+label { display: block; margin-top: 10px; font-weight: bold; }
+input, select { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px; box-sizing: border-box; }
+.loc-selector { display: flex; gap: 5px; }
+.primary-btn { width: 100%; background: #007bff; color: white; padding: 15px; border: none; margin-top: 20px; border-radius: 5px; font-size: 18px; }
+.warning-btn { width: 100%; background: #ffc107; border: none; padding: 10px; margin-top: 10px; border-radius: 5px; }
+.danger-btn { width: 100%; background: #dc3545; color: white; border: none; padding: 10px; margin-top: 10px; border-radius: 5px; }
+.success-btn { background: #28a745; color: white; border: none; padding: 10px; border-radius: 5px; }
+.small-btn { background: #6c757d; color: white; border: none; padding: 5px 10px; font-size: 12px; margin-top: 5px; border-radius: 3px;}
+
+/* Mapping Styles */
+.warehouse-grid { display: flex; flex-direction: column; gap: 20px; }
+.rack-container { border: 2px solid #333; padding: 10px; background: white; border-radius: 8px; }
+.rack-title { text-align: center; font-weight: bold; background: #333; color: #fff; padding: 5px; border-radius: 4px; }
+.rack-levels { display: flex; flex-direction: column-reverse; gap: 2px; margin-top: 10px; } /* Lantai 1 di bawah */
+.level-row { display: flex; gap: 2px; }
+.cell { 
+    flex: 1; height: 30px; background: #e2e2e2; border: 1px solid #ccc; 
+    font-size: 10px; display: flex; align-items: center; justify-content: center; 
+    cursor: pointer; position: relative;
+}
+.cell.filled { background-color: #ff4d4d; color: white; font-weight: bold; }
+.cell:hover::after {
+    content: attr(data-info);
+    position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+    background: black; color: white; padding: 5px; border-radius: 4px; 
+    font-size: 12px; white-space: nowrap; z-index: 10; pointer-events: none;
+}
+
+/* Table Styles */
+table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 12px; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+th { background-color: #f2f2f2; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
