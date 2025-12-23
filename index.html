@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WMS Gudang iPad - GitHub Trial</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <button onclick="showTab('tab-input')" class="active">📥 Barang Masuk</button>
+        <button onclick="showTab('tab-map')">🗺️ Display Mapping</button>
+        <button onclick="showTab('tab-move')">🔄 Relokasi / Keluar</button>
+        <button onclick="showTab('tab-data')">📂 Data & Export</button>
+    </div>
+
+    <div class="container">
+        
+        <div id="tab-input" class="tab-content active">
+            <h2>Input Barang Masuk (Inbound)</h2>
+            <form id="inboundForm">
+                <label>Nama Produk (Varian):</label>
+                <select id="productSelect" required></select>
+                <button type="button" onclick="tambahVarianBaru()" class="small-btn">+ Tambah Varian Baru</button>
+
+                <label>Jumlah:</label>
+                <input type="number" id="qty" required>
+
+                <label>Kode Produksi:</label>
+                <input type="text" id="prodCode" required>
+
+                <label>Shift:</label>
+                <select id="shift">
+                    <option value="1">Shift 1</option>
+                    <option value="2">Shift 2</option>
+                </select>
+
+                <label>Lokasi Simpan:</label>
+                <div class="loc-selector">
+                    <select id="rackIn" onchange="updateLocPreview()"></select>
+                    <select id="levelIn" onchange="updateLocPreview()"></select>
+                    <select id="colIn" onchange="updateLocPreview()"></select>
+                </div>
+                <p>Target Cell: <b id="targetCellPreview">-</b></p>
+
+                <button type="submit" class="primary-btn">SIMPAN KE RAK</button>
+            </form>
+        </div>
+
+        <div id="tab-map" class="tab-content">
+            <div class="header-map">
+                <h2>Visualisasi Gudang</h2>
+                <div class="legend">
+                    <span class="box-legend empty"></span> Kosong
+                    <span class="box-legend filled"></span> Terisi
+                </div>
+            </div>
+            <div id="warehouseMap" class="warehouse-grid"></div>
+        </div>
+
+        <div id="tab-move" class="tab-content">
+            <h2>Manajemen Stok</h2>
+            
+            <div class="card">
+                <h3>🔄 Pindahkan Barang (Relokasi)</h3>
+                <label>Dari Cell (Contoh: A-1-1):</label>
+                <input type="text" id="moveSource" placeholder="A-1-1" style="text-transform:uppercase">
+                <label>Ke Cell (Contoh: B-2-5):</label>
+                <input type="text" id="moveDest" placeholder="B-2-5" style="text-transform:uppercase">
+                <button onclick="prosesPindah()" class="warning-btn">PINDAHKAN</button>
+            </div>
+
+            <div class="card" style="margin-top:20px; border-color: red;">
+                <h3>📤 Barang Keluar (Outbound)</h3>
+                <label>Ambil dari Cell:</label>
+                <input type="text" id="outSource" placeholder="A-1-1" style="text-transform:uppercase">
+                <button onclick="prosesKeluar()" class="danger-btn">AMBIL BARANG (HAPUS)</button>
+            </div>
+        </div>
+
+        <div id="tab-data" class="tab-content">
+            <h2>Data Stok & Laporan</h2>
+            <button onclick="exportToExcel()" class="success-btn">📄 Download Excel (.csv)</button>
+            <button onclick="resetData()" class="danger-btn" style="float:right">⚠️ Reset Semua Data</button>
+            
+            <table id="stockTable">
+                <thead>
+                    <tr>
+                        <th>Lokasi</th>
+                        <th>Produk</th>
+                        <th>Qty</th>
+                        <th>Kode Prod</th>
+                        <th>Masuk</th>
+                    </tr>
+                </thead>
+                <tbody id="stockTableBody"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
